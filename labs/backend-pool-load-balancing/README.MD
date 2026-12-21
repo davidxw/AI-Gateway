@@ -7,7 +7,7 @@ services:
   - Azure AI Foundry
   - Azure OpenAI
 shortDescription: Built-in load balancing using APIM backend pool functionality across multiple Azure AI Foundry endpoints.
-detailedDescription: This lab demonstrates the built-in load balancing backend pool functionality of Azure API Management to distribute traffic across a list of Azure AI Foundry endpoints. This is a typical prioritized PTU with fallback consumption scenario. The lab specifically showcases how a priority 1 (highest) backend is exhausted before gracefully falling back to two equally-weighted priority 2 backends.
+detailedDescription: This lab demonstrates priority-based failover across Azure AI Foundry endpoints using an Azure API Management backend pool. The four GlobalStandard deployments model a primary with two equally weighted fallbacks and a last-resort backend.
 tags: []
 authors:
   - vieiraae
@@ -20,9 +20,9 @@ authors:
 [![flow](../../images/backend-pool-load-balancing.gif)](backend-pool-load-balancing.ipynb)
 
 Playground to try the built-in load balancing [backend pool functionality of APIM](https://learn.microsoft.com/azure/api-management/backends?tabs=bicep) to a list of Azure AI Foundry endpoints.
-**This is a typical prioritized PTU with fallback consumption scenario**. The lab specifically showcases how a priority 1 (highest) backend is exhausted before gracefully falling back to two equally-weighted priority 2 backends.
+The lab demonstrates the priority pattern used for provisioned throughput (PTU) with consumption fallback. All four deployments in this lab use `GlobalStandard`: one primary, two equally weighted fallbacks, and one last-resort backend.
 
-### Result
+### Example result from an earlier run
 
 ![result](result.png)
 
@@ -36,7 +36,7 @@ Playground to try the built-in load balancing [backend pool functionality of API
 
 ### 🚀 Get started
 
-Proceed by opening the [Jupyter notebook](backend-pool-load-balancing.ipynb), and follow the steps provided.
+Open the [Jupyter notebook](backend-pool-load-balancing.ipynb) and run the paced direct HTTP test after deployment. The test stops at the first client-facing `429` or `503` and plots that response alongside successes. To verify failover, look for a backend `429` and a successful retry on a fallback in an [APIM trace](../../tools/tracing.ipynb). Run the optional SDK check separately so it doesn't compete with the HTTP test for capacity.
 
 ### 🗑️ Clean up resources
 
