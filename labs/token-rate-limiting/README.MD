@@ -7,7 +7,7 @@ categories:
 services:
   - Azure OpenAI
 shortDescription: Control costs and prevent abuse with token-based rate limiting policies.
-detailedDescription: Implement sophisticated token-based rate limiting to control API usage and costs. This lab shows how to set up rate limits based on token consumption rather than just request counts, providing more granular control over Azure OpenAI usage and costs. Learn to configure different rate limits for different user tiers and implement quota management.
+detailedDescription: Configure an APIM token-per-minute limit keyed by subscription ID, then compare how direct HTTP and the Azure OpenAI Python SDK calls experience the limit.
 tags: []
 authors:
   - vieiraae
@@ -19,25 +19,21 @@ authors:
 
 [![flow](../../images/token-rate-limiting.gif)](token-rate-limiting.ipynb)
 
-Playground to try the [token rate limiting policy](https://learn.microsoft.com/azure/api-management/azure-openai-token-limit-policy) to one or more Azure AI Foundry endpoints.
+Playground to try the APIM [`llm-token-limit` policy](https://learn.microsoft.com/azure/api-management/llm-token-limit-policy) with an Azure AI Foundry endpoint.
 
-The azure-openai-token-limit policy prevents Azure OpenAI Service API usage spikes on a per key basis by limiting consumption of language model tokens to a specified number per minute. When the token usage is exceeded, the caller receives a 429 Too Many Requests response status code.
-
-### Result
-
-![result](result.png)
+The policy limits this APIM subscription to 100 prompt and completion tokens per minute. The HTTP and SDK tests share the same counter because it is keyed by subscription ID. Prompt estimation is disabled, so APIM uses actual usage returned from each model response; calls already in flight can exceed the limit before later calls receive `429`. Use APIM tracing to distinguish a policy rejection from a `429` returned by the model backend.
 
 ### Prerequisites
 
-- [Python 3.12 or later version](https://www.python.org/) installed
+- [Python 3.12 or later version](https://www.python.org/) installed; select a Python 3.12+ kernel for the notebook
 - [VS Code](https://code.visualstudio.com/) installed with the [Jupyter notebook extension](https://marketplace.visualstudio.com/items?itemName=ms-toolsai.jupyter) enabled
-- [uv](https://docs.astral.sh/uv/) — run `uv sync` from the repo root to install dependencies
+- [uv](https://docs.astral.sh/uv/) — run `uv sync` from the repo root using your approved package feed; Windows ARM64 setup notes are in the [lab fixes checklist](../lab_fixes.md)
 - [An Azure Subscription](https://azure.microsoft.com/free/) with [Contributor](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/privileged#contributor) + [RBAC Administrator](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/privileged#role-based-access-control-administrator) or [Owner](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/privileged#owner) roles
 - [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) installed and [Signed into your Azure subscription](https://learn.microsoft.com/cli/azure/authenticate-azure-cli-interactively)
 
 ### 🚀 Get started
 
-Proceed by opening the [Jupyter notebook](token-rate-limiting.ipynb), and follow the steps provided.
+Open the [Jupyter notebook](token-rate-limiting.ipynb). Before deploying, verify that the configured model version supports new deployments, the Chat Completions API, SKU, and capacity in the selected region. Compile `main.bicep` and parse `policy.xml` separately, then confirm the Azure CLI is using the intended subscription. Run the HTTP and SDK test cells separately; they share a token bucket. Both tests retry `429` responses using the server's retry header, or wait 60 seconds if it is missing or invalid. SDK automatic retries are disabled so each attempt is visible. Interrupt the cell if throttling persists, and use an APIM trace to verify which component returned a `429`.
 
 ### 🗑️ Clean up resources
 
