@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="490" viewBox="0 0 1000 490" role="img" aria-labelledby="title description">
+  <title id="title">Model Routing lab: Azure resources and request flow</title>
+  <desc id="description">The notebook sends a request with an API Management subscription key. The gateway selects a Foundry account from the matched deployment ID or JSON model field and authenticates with its managed identity. Solid arrows show request routes and dashed arrows show telemetry.</desc>
+  <defs>
+    <marker id="request" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#0078d4"/>
+    </marker>
+    <marker id="telemetry" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#5c2d91"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="490" fill="#fff"/>
+  <rect x="229" y="13" width="756" height="461" rx="14" fill="none" stroke="#64748b" stroke-width="1.5"/>
+  <g fill="#000" font-family="Segoe UI, Arial, sans-serif" font-size="15">
+    <text x="249" y="41" font-weight="700">Azure resource group: lab-model-routing</text>
+
+    <g fill="none" stroke="#0078d4" stroke-width="2.5" marker-end="url(#request)">
+      <path d="M204 193H260"/>
+      <path d="M568 157H604V106H694"/>
+      <path d="M568 193H694"/>
+      <path d="M568 229H604V287H694"/>
+    </g>
+    <g fill="none" stroke="#5c2d91" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#telemetry)">
+      <path d="M338 314V383"/>
+      <path d="M500 314V353H762V383"/>
+      <path d="M495 415H632"/>
+    </g>
+
+    <rect x="15" y="136" width="189" height="114" rx="10" fill="#f3f2f1" stroke="#545454"/>
+    <text x="30" y="161" font-size="17" font-weight="700">Notebook client</text>
+    <text x="30" y="184">Chat Completions</text>
+    <text x="30" y="205">or Responses</text>
+    <text x="30" y="231">APIM subscription key</text>
+
+    <rect x="260" y="100" width="308" height="214" rx="10" fill="#cfe4fa" stroke="#0078d4"/>
+    <text x="276" y="127" font-size="18" font-weight="700">Azure API Management (Basic v2)</text>
+    <text x="276" y="153">Pass-through API: <tspan font-family="Consolas, monospace">/inference</tspan></text>
+    <text x="276" y="179">Policy checks matched deployment ID,</text>
+    <text x="276" y="200">then falls back to JSON <tspan font-family="Consolas, monospace">model</tspan></text>
+    <text x="276" y="227">Selects one of three named backends</text>
+    <text x="276" y="248">and uses APIM managed identity</text>
+    <text x="276" y="276"><tspan font-family="Consolas, monospace">gpt-4o*</tspan>: 403 Forbidden</text>
+    <text x="276" y="297">Missing or unknown model: 400</text>
+
+    <text x="694" y="57" font-weight="700">Foundry accounts and model deployments</text>
+    <g fill="#dff6dd" stroke="#107c10">
+      <rect x="694" y="68" width="269" height="76" rx="10"/>
+      <rect x="694" y="155" width="269" height="76" rx="10"/>
+      <rect x="694" y="242" width="269" height="90" rx="10"/>
+    </g>
+    <text x="709" y="93" font-weight="700">foundry1 — East US</text>
+    <text x="709" y="115">gpt-4.1</text>
+    <text x="709" y="134" font-size="13">Also hosts one Foundry project</text>
+    <text x="709" y="180" font-weight="700">foundry2 — Sweden Central</text>
+    <text x="709" y="202">gpt-4.1-mini, gpt-4.1-nano</text>
+    <text x="709" y="221" font-size="13">Also hosts one Foundry project</text>
+    <text x="709" y="265" font-weight="700">foundry3 — East US 2</text>
+    <text x="709" y="286">model-router, gpt-5</text>
+    <text x="709" y="306">DeepSeek-V3.2</text>
+    <text x="709" y="324" font-size="13">Also hosts one Foundry project</text>
+
+    <rect x="260" y="383" width="235" height="65" rx="10" fill="#e8daef" stroke="#5c2d91"/>
+    <text x="276" y="410" font-size="17" font-weight="700">Application Insights</text>
+    <text x="276" y="433">Inference API telemetry</text>
+    <rect x="632" y="383" width="331" height="65" rx="10" fill="#e8daef" stroke="#5c2d91"/>
+    <text x="648" y="410" font-size="17" font-weight="700">Log Analytics workspace</text>
+    <text x="648" y="433">Gateway logs and Application Insights data</text>
+
+    <path d="M20 299H49" stroke="#0078d4" stroke-width="2.5" marker-end="url(#request)"/>
+    <text x="59" y="304">Model request</text>
+    <path d="M20 328H49" stroke="#5c2d91" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#telemetry)"/>
+    <text x="59" y="333">Telemetry</text>
+  </g>
+</svg>

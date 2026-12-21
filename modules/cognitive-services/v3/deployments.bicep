@@ -9,8 +9,10 @@ resource cognitiveService 'Microsoft.CognitiveServices/accounts@2025-06-01' exis
   name: cognitiveServiceName
 }
 
+var targetModels = filter(modelsConfig, model => contains(cognitiveService.name, model.?aiservice ?? ''))
+
 @batchSize(1)
-resource modelDeployment 'Microsoft.CognitiveServices/accounts/deployments@2025-06-01' = [for (model, i) in modelsConfig: if(contains(cognitiveService.name, modelsConfig[i].?aiservice != null ? modelsConfig[i].aiservice : '' )) {
+resource modelDeployment 'Microsoft.CognitiveServices/accounts/deployments@2025-06-01' = [for model in targetModels: {
   name: model.name
   parent: cognitiveService
   sku: {
@@ -27,16 +29,16 @@ resource modelDeployment 'Microsoft.CognitiveServices/accounts/deployments@2025-
   }
 }]
 
-output modelDeployments array = [for (model, i) in modelsConfig: {
+output modelDeployments array = [for (model, i) in targetModels: {
   name: modelDeployment[i].name
   resourceId: modelDeployment[i].id
   modelName: modelDeployment[i].properties.model.name
   modelVersion: modelDeployment[i].properties.model.version
   modelFormat: modelDeployment[i].properties.model.format
-  description: modelsConfig[i].?description ?? null
+  description: model.?description ?? null
   supportedEndpoints: concat(
     (modelDeployment[i].properties.?capabilities.?chatCompletion ?? 'false') == 'true' ? ['/openai/v1/chat/completions'] : [],
     (modelDeployment[i].properties.?capabilities.?responses ?? 'false') == 'true' ? ['/openai/v1/responses'] : []
   )
-  policies: modelsConfig[i].?policies ?? []
+  policies: model.?policies ?? []
 }]

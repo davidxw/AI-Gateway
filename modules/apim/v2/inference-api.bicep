@@ -48,6 +48,7 @@ param inferenceBackendPoolName string = 'inference-backend-pool'
   'AzureOpenAI'
   'AzureAI'
   'OpenAI'
+  'PassThrough'
 ])
 param inferenceAPIType string = 'AzureOpenAI'
 
